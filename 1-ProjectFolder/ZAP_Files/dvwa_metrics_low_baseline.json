@@ -1,0 +1,22 @@
+{
+    "scan_start_time": "2025-11-18T11:51:14.645616",
+    "target_site": "http://192.168.0.111",
+    "security_level": "low",
+    "scan_durations_sec": {
+        "spider": 2.03,
+        "active_scan": 1051.13,
+        "total_scan": 1053.16
+    },
+    "scan_kpis": {
+        "url_coverage": 102,
+        "total_urls_all": 132,
+        "total_alerts": 1143,
+        "total_alerts_all": 1215,
+        "alerts_by_risk": {
+            "High": 11,
+            "Medium": 344,
+            "Low": 325,
+            "Informational": 463
+        }
+    }
+}

@@ -1,0 +1,56 @@
+{
+  "dvwa": {
+    "scan_time_sec": {
+      "before": 32.17,
+      "after": 32.14,
+      "pct_change": -0.09325458501710021
+    },
+    "url_coverage": {
+      "before": 110.0,
+      "after": 110.0,
+      "pct_change": 0.0
+    },
+    "total_alerts": {
+      "before": 832.0,
+      "after": 809.0,
+      "pct_change": -2.7644230769230766
+    },
+    "high_alerts": {
+      "before": 1.0,
+      "after": 0.0,
+      "pct_change": -100.0
+    },
+    "fp_rate": {
+      "before": 0.08,
+      "after": 0.08,
+      "pct_change": 0.0
+    }
+  },
+  "juice_shop": {
+    "scan_time_sec": {
+      "before": 306.94,
+      "after": 664.84,
+      "pct_change": 116.60259334071807
+    },
+    "url_coverage": {
+      "before": 581.0,
+      "after": 587.0,
+      "pct_change": 1.0327022375215147
+    },
+    "total_alerts": {
+      "before": 3218.0,
+      "after": 3921.0,
+      "pct_change": 21.845866998135488
+    },
+    "high_alerts": {
+      "before": 2.0,
+      "after": 0.0,
+      "pct_change": -100.0
+    },
+    "fp_rate": {
+      "before": 0.08,
+      "after": 0.08,
+      "pct_change": 0.0
+    }
+  }
+}

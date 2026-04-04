@@ -1,0 +1,25 @@
+{
+    "scan_start_time": "2026-04-02T23:32:33.541884",
+    "target_site": "http://127.0.0.1:3000",
+    "zap_scan_target": "http://127.0.0.1:3000",
+    "security_level": "baseline",
+    "scan_durations_sec": {
+        "spider": 20.16,
+        "ajax_spider": 56.3,
+        "passive_scan_wait": 0.0,
+        "active_scan": 230.48,
+        "total_scan": 306.94
+    },
+    "scan_kpis": {
+        "url_coverage": 581,
+        "total_urls_all": 630,
+        "total_alerts": 3218,
+        "total_alerts_all": 3311,
+        "alerts_by_risk": {
+            "High": 2,
+            "Medium": 818,
+            "Low": 1726,
+            "Informational": 672
+        }
+    }
+}

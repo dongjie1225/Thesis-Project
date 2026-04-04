@@ -1,0 +1,128 @@
+run_id,app,profile,alert_name,risk,label,notes
+2025-11-18T11:51:14.645616,dvwa,low,Cross Site Scripting (Reflected),High,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=3
+2025-11-18T11:51:14.645616,dvwa,low,Path Traversal,High,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=1
+2025-11-18T11:51:14.645616,dvwa,low,Remote OS Command Injection,High,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=1
+2025-11-18T11:51:14.645616,dvwa,low,SQL Injection,High,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=6
+2025-11-18T11:51:14.645616,dvwa,low,SQL Injection - MySQL,High,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=2
+2025-11-18T11:51:14.645616,dvwa,low,Absence of Anti-CSRF Tokens,Medium,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=9
+2025-11-18T11:51:14.645616,dvwa,low,Application Error Disclosure,Medium,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=63
+2025-11-18T11:51:14.645616,dvwa,low,CSP: Failure to Define Directive with No Fallback,Medium,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=1
+2025-11-18T11:51:14.645616,dvwa,low,CSP: Wildcard Directive,Medium,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=1
+2025-11-18T11:51:14.645616,dvwa,low,CSP: style-src unsafe-inline,Medium,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=1
+2025-11-18T11:51:14.645616,dvwa,low,Content Security Policy (CSP) Header Not Set,Medium,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=109
+2025-11-18T11:51:14.645616,dvwa,low,Directory Browsing,Medium,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=71
+2025-11-18T11:51:14.645616,dvwa,low,Missing Anti-clickjacking Header,Medium,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=104
+2025-11-18T11:51:14.645616,dvwa,low,XSLT Injection,Medium,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=3
+2025-11-18T11:51:14.645616,dvwa,low,Application Error Disclosure,Low,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=2
+2025-11-18T11:51:14.645616,dvwa,low,Cookie No HttpOnly Flag,Low,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=12
+2025-11-18T11:51:14.645616,dvwa,low,Cookie without SameSite Attribute,Low,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=12
+2025-11-18T11:51:14.645616,dvwa,low,Information Disclosure - Debug Error Messages,Low,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=2
+2025-11-18T11:51:14.645616,dvwa,low,Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field,Low,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=153
+2025-11-18T11:51:14.645616,dvwa,low,Strict-Transport-Security Header Not Set,Low,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=21
+2025-11-18T11:51:14.645616,dvwa,low,Timestamp Disclosure - Unix,Low,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=26
+2025-11-18T11:51:14.645616,dvwa,low,X-Content-Type-Options Header Missing,Low,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=126
+2025-11-18T11:51:14.645616,dvwa,low,Authentication Request Identified,Informational,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=3
+2025-11-18T11:51:14.645616,dvwa,low,Cookie Poisoning,Informational,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=1
+2025-11-18T11:51:14.645616,dvwa,low,GET for POST,Informational,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=1
+2025-11-18T11:51:14.645616,dvwa,low,Information Disclosure - Sensitive Information in URL,Informational,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=2
+2025-11-18T11:51:14.645616,dvwa,low,Information Disclosure - Suspicious Comments,Informational,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=2
+2025-11-18T11:51:14.645616,dvwa,low,Re-examine Cache-control Directives,Informational,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=17
+2025-11-18T11:51:14.645616,dvwa,low,Session Management Response Identified,Informational,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=10
+2025-11-18T11:51:14.645616,dvwa,low,User Agent Fuzzer,Informational,FP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=428
+2025-11-18T11:51:14.645616,dvwa,low,User Controllable HTML Element Attribute (Potential XSS),Informational,TP,auto_from_report report=dvwa_report_low_20251118_113135.html instances=13
+2026-04-04T13:36:41.648268,dvwa,low,Application Error Disclosure,Medium,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=13
+2026-04-04T13:36:41.648268,dvwa,low,CSP: Failure to Define Directive with No Fallback,Medium,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=8
+2026-04-04T13:36:41.648268,dvwa,low,CSP: script-src unsafe-inline,Medium,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=8
+2026-04-04T13:36:41.648268,dvwa,low,CSP: style-src unsafe-inline,Medium,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=8
+2026-04-04T13:36:41.648268,dvwa,low,Content Security Policy (CSP) Header Not Set,Medium,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=27
+2026-04-04T13:36:41.648268,dvwa,low,Hidden File Found,Medium,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=1
+2026-04-04T13:36:41.648268,dvwa,low,Missing Anti-clickjacking Header,Medium,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=9
+2026-04-04T13:36:41.648268,dvwa,low,Parameter Tampering,Medium,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=2
+2026-04-04T13:36:41.648268,dvwa,low,XSLT Injection,Medium,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=3
+2026-04-04T13:36:41.648268,dvwa,low,Big Redirect Detected (Potential Sensitive Information Leak),Low,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=14
+2026-04-04T13:36:41.648268,dvwa,low,Information Disclosure - Debug Error Messages,Low,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=14
+2026-04-04T13:36:41.648268,dvwa,low,Server Leaks Information via &quot;X-Powered-By&quot; HTTP Response Header Field(s),Low,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=27
+2026-04-04T13:36:41.648268,dvwa,low,Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field,Low,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=85
+2026-04-04T13:36:41.648268,dvwa,low,Strict-Transport-Security Header Not Set,Low,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=22
+2026-04-04T13:36:41.648268,dvwa,low,Timestamp Disclosure - Unix,Low,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=8
+2026-04-04T13:36:41.648268,dvwa,low,X-Content-Type-Options Header Missing,Low,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=35
+2026-04-04T13:36:41.648268,dvwa,low,Authentication Request Identified,Informational,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=1
+2026-04-04T13:36:41.648268,dvwa,low,Information Disclosure - Suspicious Comments,Informational,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=1
+2026-04-04T13:36:41.648268,dvwa,low,Modern Web Application,Informational,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=7
+2026-04-04T13:36:41.648268,dvwa,low,Re-examine Cache-control Directives,Informational,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=17
+2026-04-04T13:36:41.648268,dvwa,low,Session Management Response Identified,Informational,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=20
+2026-04-04T13:36:41.648268,dvwa,low,User Agent Fuzzer,Informational,FP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=541
+2026-04-04T13:36:41.648268,dvwa,low,User Controllable HTML Element Attribute (Potential XSS),Informational,TP,auto_from_report report=dvwa_report_low_after_fix_20260404_134001.html instances=12
+2026-04-04T13:30:31.097731,dvwa,low,Application Error Disclosure,Medium,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=13
+2026-04-04T13:30:31.097731,dvwa,low,CSP: Failure to Define Directive with No Fallback,Medium,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=8
+2026-04-04T13:30:31.097731,dvwa,low,CSP: script-src unsafe-inline,Medium,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=8
+2026-04-04T13:30:31.097731,dvwa,low,CSP: style-src unsafe-inline,Medium,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=8
+2026-04-04T13:30:31.097731,dvwa,low,Content Security Policy (CSP) Header Not Set,Medium,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=27
+2026-04-04T13:30:31.097731,dvwa,low,Hidden File Found,Medium,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=1
+2026-04-04T13:30:31.097731,dvwa,low,Missing Anti-clickjacking Header,Medium,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=9
+2026-04-04T13:30:31.097731,dvwa,low,Parameter Tampering,Medium,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=2
+2026-04-04T13:30:31.097731,dvwa,low,XSLT Injection,Medium,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=3
+2026-04-04T13:30:31.097731,dvwa,low,Big Redirect Detected (Potential Sensitive Information Leak),Low,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=14
+2026-04-04T13:30:31.097731,dvwa,low,Information Disclosure - Debug Error Messages,Low,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=14
+2026-04-04T13:30:31.097731,dvwa,low,Server Leaks Information via &quot;X-Powered-By&quot; HTTP Response Header Field(s),Low,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=27
+2026-04-04T13:30:31.097731,dvwa,low,Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field,Low,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=85
+2026-04-04T13:30:31.097731,dvwa,low,Strict-Transport-Security Header Not Set,Low,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=22
+2026-04-04T13:30:31.097731,dvwa,low,Timestamp Disclosure - Unix,Low,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=8
+2026-04-04T13:30:31.097731,dvwa,low,X-Content-Type-Options Header Missing,Low,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=35
+2026-04-04T13:30:31.097731,dvwa,low,Authentication Request Identified,Informational,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=1
+2026-04-04T13:30:31.097731,dvwa,low,Information Disclosure - Suspicious Comments,Informational,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=1
+2026-04-04T13:30:31.097731,dvwa,low,Modern Web Application,Informational,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=7
+2026-04-04T13:30:31.097731,dvwa,low,Re-examine Cache-control Directives,Informational,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=17
+2026-04-04T13:30:31.097731,dvwa,low,Session Management Response Identified,Informational,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=20
+2026-04-04T13:30:31.097731,dvwa,low,User Agent Fuzzer,Informational,FP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=553
+2026-04-04T13:30:31.097731,dvwa,low,User Controllable HTML Element Attribute (Potential XSS),Informational,TP,auto_from_report report=dvwa_report_low_before_fix_20260404_133641.html instances=12
+2026-04-03T13:39:06.317406,juice_shop,baseline,Path Traversal,High,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=1
+2026-04-03T13:39:06.317406,juice_shop,baseline,SQL Injection - SQLite,High,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=1
+2026-04-03T13:39:06.317406,juice_shop,baseline,Application Error Disclosure,Medium,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=2
+2026-04-03T13:39:06.317406,juice_shop,baseline,CSP: Failure to Define Directive with No Fallback,Medium,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=8
+2026-04-03T13:39:06.317406,juice_shop,baseline,Content Security Policy (CSP) Header Not Set,Medium,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=343
+2026-04-03T13:39:06.317406,juice_shop,baseline,Cross-Domain Misconfiguration,Medium,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=400
+2026-04-03T13:39:06.317406,juice_shop,baseline,Missing Anti-clickjacking Header,Medium,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=10
+2026-04-03T13:39:06.317406,juice_shop,baseline,Session ID in URL Rewrite,Medium,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=5
+2026-04-03T13:39:06.317406,juice_shop,baseline,Vulnerable JS Library,Medium,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=1
+2026-04-03T13:39:06.317406,juice_shop,baseline,Application Error Disclosure,Low,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=7
+2026-04-03T13:39:06.317406,juice_shop,baseline,Cross Site Scripting Weakness (Persistent in JSON Response),Low,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=6
+2026-04-03T13:39:06.317406,juice_shop,baseline,Cross-Domain JavaScript Source File Inclusion,Low,FP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=620
+2026-04-03T13:39:06.317406,juice_shop,baseline,Information Disclosure - Debug Error Messages,Low,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=2
+2026-04-03T13:39:06.317406,juice_shop,baseline,Private IP Disclosure,Low,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=1
+2026-04-03T13:39:06.317406,juice_shop,baseline,Strict-Transport-Security Header Not Set,Low,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=31
+2026-04-03T13:39:06.317406,juice_shop,baseline,Timestamp Disclosure - Unix,Low,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=958
+2026-04-03T13:39:06.317406,juice_shop,baseline,X-Content-Type-Options Header Missing,Low,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=14
+2026-04-03T13:39:06.317406,juice_shop,baseline,Authentication Request Identified,Informational,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=1
+2026-04-03T13:39:06.317406,juice_shop,baseline,Information Disclosure - Suspicious Comments,Informational,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=6
+2026-04-03T13:39:06.317406,juice_shop,baseline,Loosely Scoped Cookie,Informational,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=1
+2026-04-03T13:39:06.317406,juice_shop,baseline,Modern Web Application,Informational,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=311
+2026-04-03T13:39:06.317406,juice_shop,baseline,Re-examine Cache-control Directives,Informational,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=21
+2026-04-03T13:39:06.317406,juice_shop,baseline,Retrieved from Cache,Informational,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=5
+2026-04-03T13:39:06.317406,juice_shop,baseline,Session Management Response Identified,Informational,TP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=3
+2026-04-03T13:39:06.317406,juice_shop,baseline,User Agent Fuzzer,Informational,FP,auto_from_report report=juice_shop_report_after_fix_20260403_140931.html instances=283
+2026-04-02T23:32:33.541884,juice_shop,baseline,Path Traversal,High,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=1
+2026-04-02T23:32:33.541884,juice_shop,baseline,SQL Injection - SQLite,High,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=1
+2026-04-02T23:32:33.541884,juice_shop,baseline,Application Error Disclosure,Medium,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=2
+2026-04-02T23:32:33.541884,juice_shop,baseline,CSP: Failure to Define Directive with No Fallback,Medium,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=8
+2026-04-02T23:32:33.541884,juice_shop,baseline,Content Security Policy (CSP) Header Not Set,Medium,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=343
+2026-04-02T23:32:33.541884,juice_shop,baseline,Cross-Domain Misconfiguration,Medium,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=400
+2026-04-02T23:32:33.541884,juice_shop,baseline,Missing Anti-clickjacking Header,Medium,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=10
+2026-04-02T23:32:33.541884,juice_shop,baseline,Session ID in URL Rewrite,Medium,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=5
+2026-04-02T23:32:33.541884,juice_shop,baseline,Vulnerable JS Library,Medium,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=1
+2026-04-02T23:32:33.541884,juice_shop,baseline,Application Error Disclosure,Low,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=7
+2026-04-02T23:32:33.541884,juice_shop,baseline,Cross Site Scripting Weakness (Persistent in JSON Response),Low,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=6
+2026-04-02T23:32:33.541884,juice_shop,baseline,Cross-Domain JavaScript Source File Inclusion,Low,FP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=620
+2026-04-02T23:32:33.541884,juice_shop,baseline,Information Disclosure - Debug Error Messages,Low,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=2
+2026-04-02T23:32:33.541884,juice_shop,baseline,Private IP Disclosure,Low,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=1
+2026-04-02T23:32:33.541884,juice_shop,baseline,Strict-Transport-Security Header Not Set,Low,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=31
+2026-04-02T23:32:33.541884,juice_shop,baseline,Timestamp Disclosure - Unix,Low,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=958
+2026-04-02T23:32:33.541884,juice_shop,baseline,X-Content-Type-Options Header Missing,Low,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=14
+2026-04-02T23:32:33.541884,juice_shop,baseline,Authentication Request Identified,Informational,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=1
+2026-04-02T23:32:33.541884,juice_shop,baseline,Information Disclosure - Suspicious Comments,Informational,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=6
+2026-04-02T23:32:33.541884,juice_shop,baseline,Loosely Scoped Cookie,Informational,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=1
+2026-04-02T23:32:33.541884,juice_shop,baseline,Modern Web Application,Informational,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=311
+2026-04-02T23:32:33.541884,juice_shop,baseline,Re-examine Cache-control Directives,Informational,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=21
+2026-04-02T23:32:33.541884,juice_shop,baseline,Retrieved from Cache,Informational,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=5
+2026-04-02T23:32:33.541884,juice_shop,baseline,Session Management Response Identified,Informational,TP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=3
+2026-04-02T23:32:33.541884,juice_shop,baseline,User Agent Fuzzer,Informational,FP,auto_from_report report=juice_shop_report_baseline_20260402_235644.html instances=283
