@@ -5,11 +5,14 @@ Automates Juice Shop user flow with Selenium, then runs ZAP Spider + Active Scan
 Outputs baseline HTML report and JSON metrics in the same style as DVWA script.
 """
 
+import argparse
 import json
 import os
 import shutil
+import tempfile
 import time
 from datetime import datetime
+from urllib.parse import urlparse
 
 from selenium import webdriver
 from selenium.common.exceptions import TimeoutException
@@ -57,6 +60,7 @@ JUICE_USER_PASSWORD = "Scanner123!"
 REPORT_DIR = "./ZAP_Files/"
 REPORT_TEMPLATE = "traditional-html"
 SCAN_PHASE = "after_fix"  # before_fix / after_fix
+COMPARISON_KEY = "default"
 REPORT_TITLE = f"Juice Shop Security Scan Report ({SCAN_PHASE})"
 METRICS_FILENAME = os.path.join(REPORT_DIR, f"juice_shop_metrics_{SCAN_PHASE}.json")
 

@@ -54,6 +54,7 @@ DVWA_USERNAME = 'admin'
 DVWA_PASSWORD = 'password'
 DVWA_SECURITY_LEVEL = 'low'  # low, medium, high, impossible
 SCAN_PHASE = 'after_fix'  # before_fix / after_fix
+COMPARISON_KEY = "default"
 
 # Target Site
 # IP where DVWA is running
@@ -134,8 +135,8 @@ def normalize_target_ip(raw):
     return raw.rstrip("/")
 
 
-def apply_runtime_config(phase=None, target_ip=None):
-    global SCAN_PHASE, YOUR_COMPUTER_IP, TARGET_SITE_IP, TARGET_SITE, REPORT_TITLE, METRICS_FILENAME
+def apply_runtime_config(phase=None, target_ip=None, comparison_key=None):
+    global SCAN_PHASE, YOUR_COMPUTER_IP, TARGET_SITE_IP, TARGET_SITE, REPORT_TITLE, METRICS_FILENAME, COMPARISON_KEY
     if phase:
         SCAN_PHASE = phase
     if target_ip:
@@ -144,6 +145,8 @@ def apply_runtime_config(phase=None, target_ip=None):
             YOUR_COMPUTER_IP = normalized
             TARGET_SITE_IP = YOUR_COMPUTER_IP
             TARGET_SITE = f"http://{TARGET_SITE_IP}"
+    if comparison_key:
+        COMPARISON_KEY = comparison_key.strip()
     REPORT_TITLE = f'DVWA Security Scan Report ({SCAN_PHASE})'
     METRICS_FILENAME = os.path.join(REPORT_DIR, f'dvwa_metrics_{DVWA_SECURITY_LEVEL}_{SCAN_PHASE}.json')
 
@@ -162,6 +165,12 @@ def parse_cli_args():
         default=None,
         metavar="HOST[:PORT]",
         help="DVWA base host:port or URL (e.g. 127.0.0.1:4280). Overrides YOUR_COMPUTER_IP/TARGET_SITE.",
+    )
+    parser.add_argument(
+        "--comparison-key",
+        dest="comparison_key",
+        default=None,
+        help="Logical experiment key (same key for before/after pair).",
     )
     return parser.parse_args()
 
@@ -1969,6 +1978,7 @@ def main():
     log_message(f"Security Level: {DVWA_SECURITY_LEVEL.upper()}", "INFO")
     log_message(f"Scan phase: {SCAN_PHASE}", "INFO")
     log_message(f"Target: {TARGET_SITE}", "INFO")
+    log_message(f"Comparison key: {COMPARISON_KEY}", "INFO")
     log_message("=" * 60, "INFO")
     
     driver = None
@@ -1978,6 +1988,7 @@ def main():
     all_metrics = {
         "scan_start_time": datetime.now().isoformat(),
         "target_site": TARGET_SITE,
+        "comparison_key": COMPARISON_KEY,
         "security_level": DVWA_SECURITY_LEVEL,
         "scan_phase": SCAN_PHASE,
         "scan_durations_sec": {},
@@ -2090,6 +2101,10 @@ def main():
 
 if __name__ == "__main__":
     _args = parse_cli_args()
-    apply_runtime_config(phase=_args.phase, target_ip=_args.target_ip)
+    apply_runtime_config(
+        phase=_args.phase,
+        target_ip=_args.target_ip,
+        comparison_key=_args.comparison_key,
+    )
     os.makedirs(REPORT_DIR, exist_ok=True)
     main()

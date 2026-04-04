@@ -1,9 +1,9 @@
 {
   "dvwa": {
     "scan_time_sec": {
-      "before": 32.17,
-      "after": 32.14,
-      "pct_change": -0.09325458501710021
+      "before": 32.15,
+      "after": 32.13,
+      "pct_change": -0.06220839813373568
     },
     "url_coverage": {
       "before": 110.0,
@@ -11,18 +11,18 @@
       "pct_change": 0.0
     },
     "total_alerts": {
-      "before": 832.0,
+      "before": 821.0,
       "after": 809.0,
-      "pct_change": -2.7644230769230766
+      "pct_change": -1.46163215590743
     },
     "high_alerts": {
-      "before": 1.0,
+      "before": 0.0,
       "after": 0.0,
-      "pct_change": -100.0
+      "pct_change": null
     },
     "fp_rate": {
-      "before": 0.08,
-      "after": 0.08,
+      "before": 0.0435,
+      "after": 0.0435,
       "pct_change": 0.0
     }
   },

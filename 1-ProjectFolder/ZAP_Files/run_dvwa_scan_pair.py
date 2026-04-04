@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 
@@ -47,6 +48,16 @@ def main() -> int:
         help="After scans: compile_scan_metrics, auto_fill_fp_review, update_false_positive_rate, plot_scan_comparison.",
     )
     parser.add_argument(
+        "--comparison-key",
+        default=None,
+        help="Logical experiment key. If omitted, a timestamp key is generated.",
+    )
+    parser.add_argument(
+        "--allow-same-target",
+        action="store_true",
+        help="Allow before/after using same target (unsafe for causal comparison).",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Print commands only.",
@@ -62,6 +73,15 @@ def main() -> int:
         return 1
 
     py = sys.executable
+    comparison_key = args.comparison_key or f"dvwa_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+
+    if (args.before_target == args.after_target) and not args.allow_same_target:
+        print(
+            "Refusing to run: --before-target and --after-target are identical.\n"
+            "Use two environments OR pass --allow-same-target explicitly.",
+            file=sys.stderr,
+        )
+        return 2
 
     def run_scan(phase: str, target: str) -> int:
         cmd = [
@@ -71,8 +91,10 @@ def main() -> int:
             phase,
             "--target-ip",
             target,
+            "--comparison-key",
+            comparison_key,
         ]
-        print(f"\n--- {phase} @ {target} ---\n{' '.join(cmd)}\n")
+        print(f"\n--- {phase} @ {target} (comparison_key={comparison_key}) ---\n{' '.join(cmd)}\n")
         if args.dry_run:
             return 0
         r = subprocess.run(cmd, cwd=str(root))
