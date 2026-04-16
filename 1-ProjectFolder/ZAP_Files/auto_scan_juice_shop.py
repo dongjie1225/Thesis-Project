@@ -12,6 +12,7 @@ import shutil
 import tempfile
 import time
 from datetime import datetime
+from pathlib import Path
 from urllib.parse import urlparse
 
 from selenium import webdriver
@@ -57,7 +58,8 @@ DISABLE_DOM_XSS_ACTIVE_RULE = True
 JUICE_USER_EMAIL = "demo+scanner@juice.local"
 JUICE_USER_PASSWORD = "Scanner123!"
 
-REPORT_DIR = "./ZAP_Files/"
+WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+REPORT_DIR = str((WORKSPACE_ROOT / "ZAP_Files").resolve())
 REPORT_TEMPLATE = "traditional-html"
 SCAN_PHASE = "after_fix"  # before_fix / after_fix
 COMPARISON_KEY = "default"
@@ -755,44 +757,91 @@ def generate_report(zap, context_id):
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     filename = f"juice_shop_report_{SCAN_PHASE}_{timestamp}.html"
     os.makedirs(REPORT_DIR, exist_ok=True)
-    path = os.path.join(REPORT_DIR, filename)
+    final_path = os.path.join(REPORT_DIR, filename)
     max_retries = 3
 
-    for attempt in range(max_retries):
+    for attempt in range(1, max_retries + 1):
+        isolated_dir = None
         try:
-            if os.path.exists(path):
+            if os.path.exists(final_path):
                 try:
-                    os.remove(path)
+                    os.remove(final_path)
                 except Exception:
                     pass
 
+            # IMPORTANT:
+            # Always export to an isolated temporary directory first, then copy
+            # to final_path. This prevents "new filename but old cached content".
+            isolated_dir = tempfile.mkdtemp(prefix="juice_report_", dir=REPORT_DIR)
+            isolated_report_path = os.path.join(isolated_dir, filename)
+            generate_started_at = time.time()
+
+            generated_ref = None
             try:
-                zap.reports.generate(
+                generated_ref = zap.reports.generate(
                     title=REPORT_TITLE,
                     template=REPORT_TEMPLATE,
-                    reportdir=REPORT_DIR,
+                    reportdir=isolated_dir,
                     reportfilename=filename,
                     contextid=context_id,
                 )
             except Exception:
-                zap.reports.generate(
+                generated_ref = zap.reports.generate(
                     title=REPORT_TITLE,
                     template=REPORT_TEMPLATE,
-                    reportdir=REPORT_DIR,
+                    reportdir=isolated_dir,
                     reportfilename=filename,
                 )
+            else:
+                # Newer ZAP wrappers might return the actual path as well.
+                generated_ref = generated_ref or ""
+            if generated_ref:
+                log(f"ZAP reports.generate returned: {generated_ref}", "INFO")
 
-            log(
-                f"Waiting report file generation (attempt {attempt + 1}/{max_retries})...",
-                "INFO",
-            )
+            log(f"Waiting report file generation (attempt {attempt}/{max_retries})...", "INFO")
             # Align with robust DVWA behavior: allow up to 10 minutes.
             max_wait = 600
             waited = 0
             check_interval = 10
+            produced_path = None
             while waited < max_wait:
-                if os.path.exists(path) and os.path.getsize(path) > 1000:
-                    return path
+                if os.path.exists(isolated_report_path) and os.path.getsize(isolated_report_path) > 1000:
+                    produced_path = isolated_report_path
+                    break
+
+                # Some ZAP versions may ignore reportfilename.
+                html_files = [
+                    os.path.join(isolated_dir, f)
+                    for f in os.listdir(isolated_dir)
+                    if f.endswith(".html")
+                ]
+                # Only accept files created during this generation attempt.
+                recent_candidates = [
+                    p for p in html_files
+                    if os.path.getmtime(p) >= generate_started_at and os.path.getsize(p) > 1000
+                ]
+                if recent_candidates:
+                    produced_path = max(recent_candidates, key=os.path.getmtime)
+                    break
+
+                # Some ZAP versions ignore reportDir but still return generated path.
+                if generated_ref:
+                    ref = str(generated_ref).strip()
+                    candidate_paths = []
+                    if ref:
+                        if os.path.isabs(ref):
+                            candidate_paths.append(ref)
+                        else:
+                            candidate_paths.append(os.path.abspath(ref))
+                            candidate_paths.append(os.path.abspath(os.path.join(REPORT_DIR, ref)))
+                            candidate_paths.append(os.path.abspath(os.path.join(isolated_dir, ref)))
+                    for cand in candidate_paths:
+                        if os.path.exists(cand) and os.path.getmtime(cand) >= generate_started_at and os.path.getsize(cand) > 1000:
+                            produced_path = cand
+                            break
+                    if produced_path:
+                        break
+
                 time.sleep(check_interval)
                 waited += check_interval
                 if waited % 60 == 0:
@@ -809,45 +858,28 @@ def generate_report(zap, context_id):
                         except Exception:
                             pass
 
-            # Fallback 1: find newest juice report in report dir.
-            html_reports = [
-                f for f in os.listdir(REPORT_DIR)
-                if f.endswith(".html") and "juice_shop_report" in f
-            ]
-            if html_reports:
-                latest = max(
-                    html_reports,
-                    key=lambda f: os.path.getmtime(os.path.join(REPORT_DIR, f)),
+            if not produced_path:
+                raise RuntimeError(
+                    f"Report generation timeout in isolated directory: {isolated_dir}"
                 )
-                latest_path = os.path.join(REPORT_DIR, latest)
-                if os.path.getsize(latest_path) > 1000:
-                    if latest_path != path:
-                        try:
-                            shutil.copy2(latest_path, path)
-                            return path
-                        except Exception:
-                            return latest_path
-                    return latest_path
 
-            # Fallback 2: if report name changed unexpectedly, use latest HTML.
-            all_html_reports = [f for f in os.listdir(REPORT_DIR) if f.endswith(".html")]
-            if all_html_reports:
-                latest_any = max(
-                    all_html_reports,
-                    key=lambda f: os.path.getmtime(os.path.join(REPORT_DIR, f)),
+            shutil.copy2(produced_path, final_path)
+            if not os.path.exists(final_path):
+                raise RuntimeError("Fresh report copy to final path failed.")
+            if os.path.getsize(final_path) <= 1000:
+                raise RuntimeError(
+                    f"Fresh report file too small: {os.path.getsize(final_path)} bytes"
                 )
-                latest_any_path = os.path.join(REPORT_DIR, latest_any)
-                if os.path.getsize(latest_any_path) > 1000:
-                    if latest_any_path != path:
-                        try:
-                            shutil.copy2(latest_any_path, path)
-                            return path
-                        except Exception:
-                            return latest_any_path
-                    return latest_any_path
+            return final_path
         except Exception as e:
-            log(f"Report generation attempt {attempt + 1} failed: {e}", "WARNING")
+            log(f"Report generation attempt {attempt}/{max_retries} failed: {e}", "WARNING")
             time.sleep(3)
+        finally:
+            if isolated_dir and os.path.isdir(isolated_dir):
+                try:
+                    shutil.rmtree(isolated_dir)
+                except Exception:
+                    pass
 
     return None
 

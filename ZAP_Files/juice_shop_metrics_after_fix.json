@@ -1,26 +1,26 @@
 {
-    "scan_start_time": "2026-04-03T13:39:06.317406",
+    "scan_start_time": "2026-04-05T19:40:44.064799",
     "target_site": "http://127.0.0.1:3000",
     "zap_scan_target": "http://127.0.0.1:3000",
     "security_level": "baseline",
     "scan_phase": "after_fix",
     "scan_durations_sec": {
-        "spider": 20.21,
-        "ajax_spider": 394.18,
+        "spider": 4.02,
+        "ajax_spider": 327.19,
         "passive_scan_wait": 0.01,
-        "active_scan": 250.45,
-        "total_scan": 664.84
+        "active_scan": 120.21,
+        "total_scan": 451.42
     },
     "scan_kpis": {
-        "url_coverage": 587,
-        "total_urls_all": 627,
-        "total_alerts": 3921,
-        "total_alerts_all": 4005,
+        "url_coverage": 543,
+        "total_urls_all": 582,
+        "total_alerts": 3719,
+        "total_alerts_all": 3801,
         "alerts_by_risk": {
-            "High": 0,
-            "Medium": 1556,
-            "Low": 1723,
-            "Informational": 642
+            "High": 3,
+            "Medium": 1440,
+            "Low": 1647,
+            "Informational": 629
         }
     }
 }

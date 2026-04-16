@@ -1,0 +1,252 @@
+{
+  "before_report": "/Users/chyou/Documents/Courses/代写接单/25-11-148RMB4800:0/DVWA/1-ProjectFolder/ZAP_Files/dvwa_report_low_20251118_113135.html",
+  "after_report": "/Users/chyou/Documents/Courses/代写接单/25-11-148RMB4800:0/DVWA/ZAP_Files/dvwa_report_low_after_fix_20260404_134001.html",
+  "changed_rule_count": 35,
+  "diff_rows": [
+    {
+      "risk": "High",
+      "name": "SQL Injection",
+      "before_instances": 6,
+      "after_instances": 0,
+      "delta_instances": -6
+    },
+    {
+      "risk": "High",
+      "name": "Cross Site Scripting (Reflected)",
+      "before_instances": 3,
+      "after_instances": 0,
+      "delta_instances": -3
+    },
+    {
+      "risk": "High",
+      "name": "SQL Injection - MySQL",
+      "before_instances": 2,
+      "after_instances": 0,
+      "delta_instances": -2
+    },
+    {
+      "risk": "High",
+      "name": "Path Traversal",
+      "before_instances": 1,
+      "after_instances": 0,
+      "delta_instances": -1
+    },
+    {
+      "risk": "High",
+      "name": "Remote OS Command Injection",
+      "before_instances": 1,
+      "after_instances": 0,
+      "delta_instances": -1
+    },
+    {
+      "risk": "Medium",
+      "name": "Missing Anti-clickjacking Header",
+      "before_instances": 104,
+      "after_instances": 9,
+      "delta_instances": -95
+    },
+    {
+      "risk": "Medium",
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "before_instances": 109,
+      "after_instances": 27,
+      "delta_instances": -82
+    },
+    {
+      "risk": "Medium",
+      "name": "Directory Browsing",
+      "before_instances": 71,
+      "after_instances": 0,
+      "delta_instances": -71
+    },
+    {
+      "risk": "Medium",
+      "name": "Application Error Disclosure",
+      "before_instances": 63,
+      "after_instances": 13,
+      "delta_instances": -50
+    },
+    {
+      "risk": "Medium",
+      "name": "Absence of Anti-CSRF Tokens",
+      "before_instances": 9,
+      "after_instances": 0,
+      "delta_instances": -9
+    },
+    {
+      "risk": "Medium",
+      "name": "CSP: script-src unsafe-inline",
+      "before_instances": 0,
+      "after_instances": 8,
+      "delta_instances": 8
+    },
+    {
+      "risk": "Medium",
+      "name": "CSP: Failure to Define Directive with No Fallback",
+      "before_instances": 1,
+      "after_instances": 8,
+      "delta_instances": 7
+    },
+    {
+      "risk": "Medium",
+      "name": "CSP: style-src unsafe-inline",
+      "before_instances": 1,
+      "after_instances": 8,
+      "delta_instances": 7
+    },
+    {
+      "risk": "Medium",
+      "name": "Parameter Tampering",
+      "before_instances": 0,
+      "after_instances": 2,
+      "delta_instances": 2
+    },
+    {
+      "risk": "Medium",
+      "name": "CSP: Wildcard Directive",
+      "before_instances": 1,
+      "after_instances": 0,
+      "delta_instances": -1
+    },
+    {
+      "risk": "Medium",
+      "name": "Hidden File Found",
+      "before_instances": 0,
+      "after_instances": 1,
+      "delta_instances": 1
+    },
+    {
+      "risk": "Low",
+      "name": "X-Content-Type-Options Header Missing",
+      "before_instances": 126,
+      "after_instances": 35,
+      "delta_instances": -91
+    },
+    {
+      "risk": "Low",
+      "name": "Server Leaks Version Information via &quot;Server&quot; HTTP Response Header Field",
+      "before_instances": 153,
+      "after_instances": 85,
+      "delta_instances": -68
+    },
+    {
+      "risk": "Low",
+      "name": "Server Leaks Information via &quot;X-Powered-By&quot; HTTP Response Header Field(s)",
+      "before_instances": 0,
+      "after_instances": 27,
+      "delta_instances": 27
+    },
+    {
+      "risk": "Low",
+      "name": "Timestamp Disclosure - Unix",
+      "before_instances": 26,
+      "after_instances": 8,
+      "delta_instances": -18
+    },
+    {
+      "risk": "Low",
+      "name": "Big Redirect Detected (Potential Sensitive Information Leak)",
+      "before_instances": 0,
+      "after_instances": 14,
+      "delta_instances": 14
+    },
+    {
+      "risk": "Low",
+      "name": "Cookie No HttpOnly Flag",
+      "before_instances": 12,
+      "after_instances": 0,
+      "delta_instances": -12
+    },
+    {
+      "risk": "Low",
+      "name": "Cookie without SameSite Attribute",
+      "before_instances": 12,
+      "after_instances": 0,
+      "delta_instances": -12
+    },
+    {
+      "risk": "Low",
+      "name": "Information Disclosure - Debug Error Messages",
+      "before_instances": 2,
+      "after_instances": 14,
+      "delta_instances": 12
+    },
+    {
+      "risk": "Low",
+      "name": "Application Error Disclosure",
+      "before_instances": 2,
+      "after_instances": 0,
+      "delta_instances": -2
+    },
+    {
+      "risk": "Low",
+      "name": "Strict-Transport-Security Header Not Set",
+      "before_instances": 21,
+      "after_instances": 22,
+      "delta_instances": 1
+    },
+    {
+      "risk": "Informational",
+      "name": "User Agent Fuzzer",
+      "before_instances": 428,
+      "after_instances": 541,
+      "delta_instances": 113
+    },
+    {
+      "risk": "Informational",
+      "name": "Session Management Response Identified",
+      "before_instances": 10,
+      "after_instances": 20,
+      "delta_instances": 10
+    },
+    {
+      "risk": "Informational",
+      "name": "Modern Web Application",
+      "before_instances": 0,
+      "after_instances": 7,
+      "delta_instances": 7
+    },
+    {
+      "risk": "Informational",
+      "name": "Authentication Request Identified",
+      "before_instances": 3,
+      "after_instances": 1,
+      "delta_instances": -2
+    },
+    {
+      "risk": "Informational",
+      "name": "Information Disclosure - Sensitive Information in URL",
+      "before_instances": 2,
+      "after_instances": 0,
+      "delta_instances": -2
+    },
+    {
+      "risk": "Informational",
+      "name": "Cookie Poisoning",
+      "before_instances": 1,
+      "after_instances": 0,
+      "delta_instances": -1
+    },
+    {
+      "risk": "Informational",
+      "name": "GET for POST",
+      "before_instances": 1,
+      "after_instances": 0,
+      "delta_instances": -1
+    },
+    {
+      "risk": "Informational",
+      "name": "Information Disclosure - Suspicious Comments",
+      "before_instances": 2,
+      "after_instances": 1,
+      "delta_instances": -1
+    },
+    {
+      "risk": "Informational",
+      "name": "User Controllable HTML Element Attribute (Potential XSS)",
+      "before_instances": 13,
+      "after_instances": 12,
+      "delta_instances": -1
+    }
+  ]
+}

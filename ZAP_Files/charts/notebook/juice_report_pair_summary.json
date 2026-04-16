@@ -1,0 +1,24 @@
+{
+  "before_report": "/Users/chyou/Documents/Courses/代写接单/25-11-148RMB4800:0/DVWA/ZAP_Files/1_juice_shop_report_baseline_20260402_162656.html",
+  "after_report": "/Users/chyou/Documents/Courses/代写接单/25-11-148RMB4800:0/DVWA/ZAP_Files/juice_shop_report_after_fix_20260405_200642.html",
+  "before_generated_on": "Thu, 2 Apr 2026 16:43:02",
+  "after_generated_on": "Sun, 5 Apr 2026 20:06:42",
+  "before": {
+    "High": 2,
+    "Medium": 7,
+    "Low": 8,
+    "Informational": 8
+  },
+  "after": {
+    "High": 1,
+    "Medium": 8,
+    "Low": 8,
+    "Informational": 6
+  },
+  "before_total": 25,
+  "after_total": 23,
+  "delta_total": -2,
+  "delta_total_pct": -8.0,
+  "before_sha1": "485e7900cdfb310966cf3465ffe173cbab3069e8",
+  "after_sha1": "ff2daaeeb851d7efe178b32d1bd05307c4fd3ef0"
+}

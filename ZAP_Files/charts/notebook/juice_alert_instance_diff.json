@@ -1,0 +1,175 @@
+{
+  "before_report": "/Users/chyou/Documents/Courses/代写接单/25-11-148RMB4800:0/DVWA/ZAP_Files/1_juice_shop_report_baseline_20260402_162656.html",
+  "after_report": "/Users/chyou/Documents/Courses/代写接单/25-11-148RMB4800:0/DVWA/ZAP_Files/juice_shop_report_after_fix_20260405_200642.html",
+  "changed_rule_count": 24,
+  "diff_rows": [
+    {
+      "risk": "High",
+      "name": "Path Traversal",
+      "before_instances": 1,
+      "after_instances": 3,
+      "delta_instances": 2
+    },
+    {
+      "risk": "High",
+      "name": "SQL Injection - SQLite",
+      "before_instances": 1,
+      "after_instances": 0,
+      "delta_instances": -1
+    },
+    {
+      "risk": "Medium",
+      "name": "CSP: Failure to Define Directive with No Fallback",
+      "before_instances": 8,
+      "after_instances": 344,
+      "delta_instances": 336
+    },
+    {
+      "risk": "Medium",
+      "name": "CSP: script-src unsafe-inline",
+      "before_instances": 0,
+      "after_instances": 335,
+      "delta_instances": 335
+    },
+    {
+      "risk": "Medium",
+      "name": "CSP: style-src unsafe-inline",
+      "before_instances": 0,
+      "after_instances": 335,
+      "delta_instances": 335
+    },
+    {
+      "risk": "Medium",
+      "name": "Content Security Policy (CSP) Header Not Set",
+      "before_instances": 343,
+      "after_instances": 13,
+      "delta_instances": -330
+    },
+    {
+      "risk": "Medium",
+      "name": "Session ID in URL Rewrite",
+      "before_instances": 5,
+      "after_instances": 18,
+      "delta_instances": 13
+    },
+    {
+      "risk": "Medium",
+      "name": "Missing Anti-clickjacking Header",
+      "before_instances": 10,
+      "after_instances": 13,
+      "delta_instances": 3
+    },
+    {
+      "risk": "Medium",
+      "name": "Cross-Domain Misconfiguration",
+      "before_instances": 400,
+      "after_instances": 398,
+      "delta_instances": -2
+    },
+    {
+      "risk": "Medium",
+      "name": "Vulnerable JS Library",
+      "before_instances": 1,
+      "after_instances": 0,
+      "delta_instances": -1
+    },
+    {
+      "risk": "Low",
+      "name": "Timestamp Disclosure - Unix",
+      "before_instances": 958,
+      "after_instances": 982,
+      "delta_instances": 24
+    },
+    {
+      "risk": "Low",
+      "name": "Cross-Domain JavaScript Source File Inclusion",
+      "before_instances": 620,
+      "after_instances": 638,
+      "delta_instances": 18
+    },
+    {
+      "risk": "Low",
+      "name": "X-Content-Type-Options Header Missing",
+      "before_instances": 14,
+      "after_instances": 24,
+      "delta_instances": 10
+    },
+    {
+      "risk": "Low",
+      "name": "Strict-Transport-Security Header Not Set",
+      "before_instances": 31,
+      "after_instances": 27,
+      "delta_instances": -4
+    },
+    {
+      "risk": "Low",
+      "name": "Cross Site Scripting Weakness (Persistent in JSON Response)",
+      "before_instances": 6,
+      "after_instances": 8,
+      "delta_instances": 2
+    },
+    {
+      "risk": "Low",
+      "name": "Application Error Disclosure",
+      "before_instances": 7,
+      "after_instances": 8,
+      "delta_instances": 1
+    },
+    {
+      "risk": "Low",
+      "name": "Private IP Disclosure",
+      "before_instances": 1,
+      "after_instances": 2,
+      "delta_instances": 1
+    },
+    {
+      "risk": "Informational",
+      "name": "User Agent Fuzzer",
+      "before_instances": 283,
+      "after_instances": 303,
+      "delta_instances": 20
+    },
+    {
+      "risk": "Informational",
+      "name": "Modern Web Application",
+      "before_instances": 311,
+      "after_instances": 319,
+      "delta_instances": 8
+    },
+    {
+      "risk": "Informational",
+      "name": "Retrieved from Cache",
+      "before_instances": 5,
+      "after_instances": 0,
+      "delta_instances": -5
+    },
+    {
+      "risk": "Informational",
+      "name": "Information Disclosure - Suspicious Comments",
+      "before_instances": 6,
+      "after_instances": 4,
+      "delta_instances": -2
+    },
+    {
+      "risk": "Informational",
+      "name": "Loosely Scoped Cookie",
+      "before_instances": 1,
+      "after_instances": 0,
+      "delta_instances": -1
+    },
+    {
+      "risk": "Informational",
+      "name": "Re-examine Cache-control Directives",
+      "before_instances": 21,
+      "after_instances": 20,
+      "delta_instances": -1
+    },
+    {
+      "risk": "Informational",
+      "name": "Session Management Response Identified",
+      "before_instances": 3,
+      "after_instances": 2,
+      "delta_instances": -1
+    }
+  ]
+}
